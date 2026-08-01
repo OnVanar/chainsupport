@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://onvanar.com/schemas/genesis-app-manifest.json",
+  "title": "Vanar Genesis standalone app manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description",
+    "defaultPort",
+    "publicPath",
+    "healthPath",
+    "dockerfile",
+    "integration",
+    "environment"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "defaultPort": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+    "publicPath": { "type": "string", "pattern": "^/" },
+    "healthPath": { "type": "string", "pattern": "^/" },
+    "dockerfile": { "type": "string", "minLength": 1 },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "label"],
+      "properties": {
+        "mode": { "const": "external-link" },
+        "label": { "type": "string", "minLength": 1 }
+      }
+    },
+    "environment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "required", "secret", "description"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+          "required": { "type": "boolean" },
+          "secret": { "type": "boolean" },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
+

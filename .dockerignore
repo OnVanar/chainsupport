@@ -1,0 +1,12 @@
+.git
+.gitignore
+.turbo
+**/.next
+**/node_modules
+coverage
+node_modules
+playwright-report
+test-results
+tokenpage-option-*.png
+*.tsbuildinfo
+

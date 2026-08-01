@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/app-manifest.schema.json",
+  "id": "chainsupport",
+  "name": "ChainSupport",
+  "description": "Verified VANRY migration guidance with human support escalation.",
+  "defaultPort": 3101,
+  "publicPath": "/",
+  "healthPath": "/api/health",
+  "dockerfile": "apps/chainsupport/Dockerfile",
+  "integration": {
+    "mode": "external-link",
+    "label": "Open ChainSupport"
+  },
+  "environment": [
+    {
+      "name": "SUPPORT_WEBHOOK_URL",
+      "required": false,
+      "secret": true,
+      "description": "HTTPS endpoint for delivery of submitted support cases. Without it, cases remain local and copyable."
+    }
+  ]
+}
+
